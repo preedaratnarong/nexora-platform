@@ -1,0 +1,84 @@
+{
+  "currency": "THB",
+  "currency_symbol": "฿",
+  "trial_days": 15,
+  "vendor": {
+    "name": "YOUR COMPANY NAME",
+    "product": "NEXORA AI PLATFORM",
+    "support_email": "support@yourdomain.com",
+    "support_line": "@yourlineid"
+  },
+  "payment": {
+    "mode": "manual",
+    "note": "ระบบจะออกรหัสอ้างอิงคำสั่งซื้อให้ กรุณาโอนเงินและแจ้งสลิปทาง LINE เพื่อเปิดสิทธิ์ใช้งาน",
+    "bank_name": "ธนาคารกสิกรไทย",
+    "account_name": "ชื่อบัญชีรับเงินของคุณ",
+    "account_no": "123-4-56789-0",
+    "promptpay": "080-000-0000"
+  },
+  "plans": [
+    {
+      "id": "starter",
+      "name": "STARTER",
+      "tagline": "เริ่มต้นใช้งาน เรียนรู้ระบบด้วยโหมดจำลอง",
+      "price_monthly": 990,
+      "price_yearly": 9900,
+      "popular": false,
+      "limits": {
+        "assets": 5,
+        "instances": 1,
+        "live_trading": false
+      },
+      "features": [
+        "โหมดจำลอง (Demo) ทดสอบระบบแบบไม่มีความเสี่ยง",
+        "วิเคราะห์คู่เงินและทองคำ 5 รายการ",
+        "แดชบอร์ดและกราฟเทคนิคครบชุด",
+        "ระบบแจ้งเตือนเข้า Telegram",
+        "ใช้งานได้ 1 บัญชี",
+        "อัปเดตระบบฟรีตลอดอายุการใช้งาน"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "PRO TRADER",
+      "tagline": "สำหรับเทรดเดอร์ที่ต้องการเชื่อมต่อบัญชีจริง",
+      "price_monthly": 2900,
+      "price_yearly": 29000,
+      "popular": true,
+      "limits": {
+        "assets": 16,
+        "instances": 1,
+        "live_trading": true
+      },
+      "features": [
+        "ทุกฟีเจอร์ในแพ็กเกจ STARTER",
+        "วิเคราะห์สินทรัพย์ครบ 16 รายการ",
+        "เชื่อมต่อ MetaTrader 5 เทรดบัญชีจริง (Live)",
+        "ระบบควบคุมความเสี่ยงอัจฉริยะ (Risk Control)",
+        "AutoTrade พร้อมระบบ Circuit Breaker ป้องกันพอร์ตแตก",
+        "ซัพพอร์ตช่วยเหลือแก้ไขปัญหาภายใน 24 ชั่วโมง"
+      ]
+    },
+    {
+      "id": "master",
+      "name": "AI MASTER",
+      "tagline": "ปลดล็อกขีดสุด สำหรับสายรันระบบอัตโนมัติหลายพอร์ต",
+      "price_monthly": 7900,
+      "price_yearly": 79000,
+      "popular": false,
+      "limits": {
+        "assets": 16,
+        "instances": 3,
+        "live_trading": true
+      },
+      "features": [
+        "ใช้งานได้ทุกฟีเจอร์ของระบบ",
+        "รันพร้อมกันได้สูงสุด 3 บัญชี / 3 พอร์ต (Instances)",
+        "รันบน VPS เซิร์ฟเวอร์ได้อย่างสมบูรณ์",
+        "ตั้งค่ากลยุทธ์แยกอิสระในแต่ละพอร์ต",
+        "บริการช่วยติดตั้งระบบผ่าน Remote (AnyDesk)",
+        "ช่องทางซัพพอร์ตส่วนตัวแบบ VIP"
+      ]
+    }
+  ]
+}

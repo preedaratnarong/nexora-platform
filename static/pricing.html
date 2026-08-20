@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b16">
+  <title>แพ็กเกจและราคา — NEXORA AI 16 BRAINS</title>
+  <meta name="description" content="แพ็กเกจการใช้งานซอฟต์แวร์ NEXORA AI 16 BRAINS พร้อมทดลองใช้ฟรี 15 วัน">
+  <link rel="icon" href="/assets/nexora-mark.png">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+
+  <header class="portal-top">
+    <div class="wrap">
+      <a class="brand" href="/pricing">
+        <img src="/assets/nexora-mark.png" alt="โลโก้ NEXORA">
+        <span class="brand-text">
+          <strong>NEXORA</strong>
+          <span>AI TECHNOLOGY</span>
+        </span>
+      </a>
+      <nav class="portal-nav">
+        <a class="link" href="#plans">แพ็กเกจ</a>
+        <a class="link" href="#compare">เปรียบเทียบ</a>
+        <a class="link" href="#faq">คำถามที่พบบ่อย</a>
+        <span id="navAuth"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- --------------------------------------------------------------- hero -->
+  <section class="section" style="padding-bottom:26px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="chip" style="margin-bottom:14px"><i class="dot"></i> ทดลองใช้ฟรี 15 วัน · ไม่ต้องใช้บัตรเครดิต</span>
+        <h2>เลือกแพ็กเกจที่พอดีกับการใช้งานของคุณ</h2>
+        <p>
+          NEXORA AI 16 BRAINS เป็นซอฟต์แวร์ติดตั้งบนเครื่องของคุณ สำหรับติดตามราคา วิเคราะห์สัญญาณเชิงเทคนิค
+          และควบคุมความเสี่ยงในการส่งคำสั่งผ่าน MetaTrader 5 ค่าบริการคิดตามอายุการใช้งานซอฟต์แวร์เท่านั้น
+          ไม่มีส่วนแบ่งกำไรและไม่มีการรับฝากเงิน
+        </p>
+      </div>
+
+      <div class="center">
+        <div class="cycle-toggle" role="group" aria-label="รอบการชำระเงิน">
+          <button id="cycleMonthly" class="active" type="button">รายเดือน</button>
+          <button id="cycleYearly" type="button">รายปี · ประหยัดกว่า</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------- plans -->
+  <section class="section" id="plans" style="padding-top:22px">
+    <div class="wrap stack" style="gap:22px">
+      <div class="plan-grid" id="planGrid">
+        <div class="card muted center">กำลังโหลดแพ็กเกจ...</div>
+      </div>
+
+      <div class="trial-banner">
+        <div>
+          <h3 style="font-size:18px">ยังไม่แน่ใจว่าแพ็กเกจไหนเหมาะ?</h3>
+          <p class="small muted" style="margin-top:6px">
+            เริ่มด้วยการทดลองใช้ฟรี 15 วัน เปิดใช้ฟีเจอร์หลักได้ครบ แล้วค่อยเลือกแพ็กเกจภายหลัง
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/login?tab=register">เริ่มทดลองใช้ฟรี</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- compare -->
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>เปรียบเทียบแพ็กเกจ</h2>
+        <p>รายละเอียดขีดจำกัดการใช้งานของแต่ละแพ็กเกจ</p>
+      </div>
+      <div class="card">
+        <div class="table-scroll">
+          <table class="compare" id="compareTable">
+            <tbody><tr><td class="muted">กำลังโหลด...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------------- faq -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="faq" style="max-width:840px;margin:0 auto">
+        <details open>
+          <summary>ช่วงทดลองใช้ 15 วัน ใช้อะไรได้บ้าง</summary>
+          <p>ใช้งานแดชบอร์ด กราฟ ระบบวิเคราะห์ 16 โมดูล การตั้งค่าความเสี่ยง และการแจ้งเตือน Telegram ได้เต็มรูปแบบในโหมดจำลอง (Demo) โดยไม่ต้องกรอกข้อมูลบัตรเครดิต เมื่อครบ 15 วันระบบจะแจ้งให้เลือกแพ็กเกจ ข้อมูลการตั้งค่าเดิมของคุณยังอยู่ครบ</p>
+        </details>
+        <details>
+          <summary>ชำระเงินอย่างไร</summary>
+          <p>เมื่อกดเลือกแพ็กเกจ ระบบจะออก “รหัสอ้างอิงคำสั่งซื้อ” ให้ จากนั้นชำระเงินตามช่องทางที่ระบุไว้ในหน้าคำสั่งซื้อ และแจ้งหลักฐานการโอนพร้อมรหัสอ้างอิง ทีมงานจะเปิดสิทธิ์ให้ตามรอบที่เลือก ระบบนี้ไม่เก็บข้อมูลบัตรเครดิตหรือข้อมูลทางการเงินใด ๆ ไว้ในเครื่อง</p>
+        </details>
+        <details>
+          <summary>ซอฟต์แวร์นี้การันตีผลกำไรหรือไม่</summary>
+          <p>ไม่ ซอฟต์แวร์นี้เป็นเครื่องมือช่วยวิเคราะห์ข้อมูลราคาและช่วยบริหารความเสี่ยงเท่านั้น ไม่ใช่คำแนะนำการลงทุน ไม่รับประกันผลตอบแทน และผู้ใช้งานเป็นผู้รับผิดชอบการตัดสินใจและผลลัพธ์ทั้งหมดด้วยตนเอง</p>
+        </details>
+        <details>
+          <summary>ต้องมีบัญชีโบรกเกอร์ไหม</summary>
+          <p>ไม่จำเป็นสำหรับโหมดจำลอง หากต้องการเชื่อมต่อกับ MetaTrader 5 เพื่อดูข้อมูลบัญชีจริงหรือส่งคำสั่ง จำเป็นต้องมีบัญชีและติดตั้ง MetaTrader 5 บนเครื่อง Windows ของคุณเอง ระบบไม่รับฝากเงินและไม่เข้าถึงเงินในบัญชีของคุณ</p>
+        </details>
+        <details>
+          <summary>ยกเลิกหรือขอคืนเงินได้ไหม</summary>
+          <p>ยกเลิกการต่ออายุได้ตลอดเวลา สิทธิ์การใช้งานจะคงอยู่จนสิ้นสุดรอบที่ชำระไว้แล้ว เงื่อนไขการคืนเงินเป็นไปตามที่ตกลงกับทีมงานก่อนการชำระเงิน</p>
+        </details>
+        <details>
+          <summary>ใช้งานหลายเครื่องพร้อมกันได้ไหม</summary>
+          <p>แพ็กเกจ ENTERPRISE รองรับการรันพร้อมกัน 5 อินสแตนซ์ โดยแต่ละอินสแตนซ์มีไฟล์ตั้งค่าแยกจากกัน (ดูรายละเอียดในคู่มือการติดตั้งหลายผู้ใช้)</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="disclosure">
+        <strong>ข้อจำกัดความรับผิดชอบ</strong> — NEXORA AI 16 BRAINS เป็นซอฟต์แวร์เครื่องมือวิเคราะห์เชิงเทคนิคและบริหารความเสี่ยง
+        มิใช่การให้คำแนะนำการลงทุน มิใช่การชักชวนให้ลงทุน และไม่มีการรับประกันผลตอบแทนใด ๆ
+        การซื้อขายในตลาดการเงินมีความเสี่ยงที่จะสูญเสียเงินลงทุน ผู้ใช้งานควรศึกษาข้อมูลและประเมินความเสี่ยงด้วยตนเองก่อนตัดสินใจ
+      </div>
+    </div>
+  </section>
+
+  <footer class="portal-foot">
+    <div class="wrap">
+      <span>© <span id="year"></span> NEXORA AI TECHNOLOGY · ผู้พัฒนา: ณรงค์ ปรีดารัตน์</span>
+      <span><a href="/login">เข้าสู่ระบบ</a> · <a href="/dashboard">แดชบอร์ด</a></span>
+    </div>
+  </footer>
+
+  <!-- ---------------------------------------------------------- checkout -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="card modal">
+      <div class="card-head">
+        <h3 id="checkoutTitle">สรุปคำสั่งซื้อ</h3>
+        <button class="btn btn-quiet btn-sm" id="checkoutClose" type="button">ปิด</button>
+      </div>
+      <div id="checkoutBody" class="stack"></div>
+    </div>
+  </div>
+
+  <script src="/portal.js"></script>
+  <script>
+    (function () {
+      var P = window.NexoraPortal;
+      var cycle = "monthly";
+      var catalog = null;
+      var session = { authenticated: false };
+
+      P.el("year").textContent = new Date().getFullYear();
+
+      function priceOf(plan) {
+        return cycle === "yearly" ? plan.price_yearly : plan.price_monthly;
+      }
+
+      function renderNav() {
+        var node = P.el("navAuth");
+        if (session.authenticated) {
+          node.innerHTML = '<a class="btn btn-primary btn-sm" href="/dashboard">แดชบอร์ดของฉัน</a>';
+        } else {
+          node.innerHTML = '<a class="link" href="/login">เข้าสู่ระบบ</a>' +
+            '<a class="btn btn-primary btn-sm" href="/login?tab=register">ทดลองใช้ฟรี</a>';
+        }
+      }
+
+      function renderPlans() {
+        if (!catalog) return;
+        var symbol = catalog.currency_symbol || "฿";
+        var suffix = cycle === "yearly" ? "/ ปี" : "/ เดือน";
+        P.el("planGrid").innerHTML = catalog.plans.map(function (plan) {
+          var saving = "";
+          if (cycle === "yearly" && plan.price_monthly > 0) {
+            var diff = plan.price_monthly * 12 - plan.price_yearly;
+            if (diff > 0) saving = '<p class="tiny" style="color:var(--green)">ประหยัด ' + P.money(diff, symbol) + ' ต่อปี</p>';
+          }
+          return '' +
+            '<article class="plan' + (plan.popular ? ' popular' : '') + '">' +
+              (plan.popular ? '<span class="plan-flag">แนะนำ</span>' : '') +
+              '<h3>' + P.esc(plan.name) + '</h3>' +
+              '<p class="tagline">' + P.esc(plan.tagline || "") + '</p>' +
+              '<div class="price"><b>' + P.money(priceOf(plan), symbol) + '</b><span>' + suffix + '</span></div>' +
+              saving +
+              '<div class="divider" style="margin:4px 0"></div>' +
+              '<ul>' + (plan.features || []).map(function (f) {
+                return '<li><i>✓</i><span>' + P.esc(f) + '</span></li>';
+              }).join("") + '</ul>' +
+              '<button class="btn ' + (plan.popular ? 'btn-primary' : 'btn-ghost') + ' btn-block" data-plan="' + P.esc(plan.id) + '">' +
+                'เลือกแพ็กเกจนี้' +
+              '</button>' +
+            '</article>';
+        }).join("");
+
+        Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"), function (button) {
+          button.addEventListener("click", function () { checkout(button.getAttribute("data-plan")); });
+        });
+      }
+
+      function renderCompare() {
+        if (!catalog) return;
+        var plans = catalog.plans;
+        var rows = [
+          { label: "จำนวนสินทรัพย์ที่ติดตาม", get: function (p) { return String(p.limits.assets) + " รายการ"; } },
+          { label: "จำนวนอินสแตนซ์ที่รันพร้อมกัน", get: function (p) { return String(p.limits.instances) + " เครื่อง"; } },
+          { label: "โหมดจำลอง (Demo)", get: function () { return true; } },
+          { label: "เชื่อมต่อ MetaTrader 5", get: function (p) { return !!p.limits.live_trading; } },
+          { label: "โมดูลควบคุมความเสี่ยง", get: function (p) { return !!p.limits.live_trading; } },
+          { label: "แจ้งเตือน Telegram", get: function () { return true; } },
+          { label: "อัปเดตเวอร์ชัน", get: function () { return true; } }
+        ];
+        var head = '<thead><tr><th>คุณสมบัติ</th>' + plans.map(function (p) {
+          return '<th>' + P.esc(p.name) + '</th>';
+        }).join("") + '</tr></thead>';
+        var body = '<tbody>' + rows.map(function (row) {
+          return '<tr><td>' + P.esc(row.label) + '</td>' + plans.map(function (plan) {
+            var value = row.get(plan);
+            if (value === true) return '<td class="yes">✓</td>';
+            if (value === false) return '<td class="no">—</td>';
+            return '<td>' + P.esc(value) + '</td>';
+          }).join("") + '</tr>';
+        }).join("") + '</tbody>';
+        P.el("compareTable").innerHTML = head + body;
+      }
+
+      function openModal(html) {
+        P.el("checkoutBody").innerHTML = html;
+        P.el("checkoutModal").classList.remove("hidden");
+      }
+      function closeModal() { P.el("checkoutModal").classList.add("hidden"); }
+      P.el("checkoutClose").addEventListener("click", closeModal);
+      P.el("checkoutModal").addEventListener("click", function (e) {
+        if (e.target === P.el("checkoutModal")) closeModal();
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+      function checkout(planId) {
+        if (!session.authenticated) {
+          location.href = "/login?tab=register&next=" + encodeURIComponent("/pricing");
+          return;
+        }
+        openModal('<p class="muted">Creating order...</p>');
+        P.api.checkout(planId, cycle).then(function (data) {
+          var order = data.order || {};
+          var pay = data.payment || {};
+          var lines = [
+            pay.bank_name ? "Bank: " + pay.bank_name : "",
+            pay.account_name ? "Account: " + pay.account_name : "",
+            pay.account_no ? "No: " + pay.account_no : "",
+            pay.promptpay ? "PromptPay: " + pay.promptpay : ""
+          ].filter(Boolean);
+
+          var stripeBtn = '';
+          P.api.stripe.publishableKey().then(function() {
+            stripeBtn = '<button class="btn btn-primary btn-block" id="payStripe">Pay with Card (Stripe)</button>';
+            updateModal();
+          }).catch(function() {
+            updateModal();
+          });
+
+          function updateModal() {
+            openModal('' +
+              '<div class="kv">' +
+                '<div class="kv-row"><span>Package</span><b>' + P.esc(order.plan_name) + '</b></div>' +
+                '<div class="kv-row"><span>Billing</span><b>' + (order.billing_cycle === "yearly" ? "Yearly" : "Monthly") + '</b></div>' +
+                '<div class="kv-row"><span>Amount</span><b>' + P.money(order.amount, catalog.currency_symbol) + '</b></div>' +
+                '<div class="kv-row"><span>Reference</span><b><code>' + P.esc(order.reference) + '</code></b></div>' +
+                '<div class="kv-row"><span>Status</span><b class="chip warn"><i class="dot"></i> Awaiting Payment</b></div>' +
+              '</div>' +
+              stripeBtn +
+              (stripeBtn ? '<div style="text-align:center;color:var(--muted-2);font-size:12px;margin:10px 0">or</div>' : '') +
+              (lines.length
+                ? '<div class="notice">' + lines.map(P.esc).join("<br>") + '</div>'
+                : '<div class="notice">Payment method not configured. Contact support with your reference code.</div>') +
+              '<p class="small muted">' + P.esc(pay.note || "Our team will confirm payment and activate your subscription.") + '</p>' +
+              '<p class="tiny muted">We do not store credit card or financial information.</p>' +
+              '<a class="btn btn-ghost btn-block" href="/dashboard">View Order</a>');
+            if (stripeBtn) {
+              P.el('payStripe') && P.el('payStripe').addEventListener('click', stripeCheckout.bind(null, order.reference, order.amount));
+            }
+          }
+          updateModal();
+        }).catch(function (err) {
+          openModal('<div class="notice error">' + P.esc(err.message) + '</div>' +
+            (err.status === 401 ? '<a class="btn btn-primary btn-block" href="/login?next=' + encodeURIComponent("/pricing") + '">Sign In</a>' : ''));
+        });
+      }
+
+      function stripeCheckout(orderRef, amount) {
+        P.api.stripe.checkout(orderRef.split('-')[1], cycle).then(function(data) {
+          if (data.checkout && data.checkout.url) {
+            location.href = data.checkout.url;
+          }
+        }).catch(function(err) {
+          alert('Error: ' + err.message);
+        });
+      }
+
+      P.el("cycleMonthly").addEventListener("click", function () {
+        cycle = "monthly";
+        this.classList.add("active");
+        P.el("cycleYearly").classList.remove("active");
+        renderPlans();
+      });
+      P.el("cycleYearly").addEventListener("click", function () {
+        cycle = "yearly";
+        this.classList.add("active");
+        P.el("cycleMonthly").classList.remove("active");
+        renderPlans();
+      });
+
+      P.api.session().then(function (data) { session = data || session; }).catch(function () {}).then(renderNav);
+      P.api.plans().then(function (data) {
+        catalog = data;
+        renderPlans();
+        renderCompare();
+      }).catch(function (err) {
+        P.el("planGrid").innerHTML = '<div class="card notice error">โหลดแพ็กเกจไม่สำเร็จ: ' + P.esc(err.message) + '</div>';
+      });
+    })();
+  </script>
+</body>
+</html>

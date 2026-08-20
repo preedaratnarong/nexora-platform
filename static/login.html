@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b16">
+  <meta name="robots" content="noindex">
+  <title>เข้าสู่ระบบ — NEXORA AI 16 BRAINS</title>
+  <link rel="icon" href="/assets/nexora-mark.png">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+  <div class="auth-page">
+
+    <!-- ------------------------------------------------------ brand side -->
+    <section class="auth-side">
+      <a class="brand" href="/pricing">
+        <img src="/assets/nexora-mark.png" alt="โลโก้ NEXORA">
+        <span class="brand-text">
+          <strong>NEXORA</strong>
+          <span>AI TECHNOLOGY</span>
+        </span>
+      </a>
+
+      <div class="auth-hero">
+        <h2>ศูนย์ควบคุมการวิเคราะห์<br>ตลาดแบบครบวงจร</h2>
+        <p>
+          ซอฟต์แวร์สำหรับติดตามราคา วิเคราะห์สัญญาณเชิงเทคนิค และควบคุมความเสี่ยง
+          ทำงานบนเครื่องของคุณเอง เชื่อมต่อกับ MetaTrader 5 ที่คุณใช้อยู่
+        </p>
+      </div>
+
+      <div class="auth-points">
+        <div class="auth-point">
+          <span class="ico">◈</span>
+          <div>
+            <strong>16 โมดูลวิเคราะห์เชิงเทคนิค</strong>
+            <span>รวมผลจากหลายตัวชี้วัดให้อ่านง่ายในหน้าเดียว</span>
+          </div>
+        </div>
+        <div class="auth-point">
+          <span class="ico">⬡</span>
+          <div>
+            <strong>ควบคุมความเสี่ยงเป็นค่าเริ่มต้น</strong>
+            <span>กำหนดเพดานขาดทุนรายวัน ขนาดสัญญา และช่วงพักหลังขาดทุน</span>
+          </div>
+        </div>
+        <div class="auth-point">
+          <span class="ico">⌂</span>
+          <div>
+            <strong>ข้อมูลอยู่ในเครื่องคุณ</strong>
+            <span>ค่าตั้งค่าและบัญชีเก็บไว้ในเครื่องที่ติดตั้ง ไม่ส่งออกภายนอก</span>
+          </div>
+        </div>
+        <div class="auth-point">
+          <span class="ico">✓</span>
+          <div>
+            <strong>ทดลองใช้ฟรี 15 วัน</strong>
+            <span>ไม่ต้องใช้บัตรเครดิต ยกเลิกได้ตลอดเวลา</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="tiny muted">
+        ซอฟต์แวร์นี้เป็นเครื่องมือช่วยวิเคราะห์และบริหารความเสี่ยง ไม่ใช่คำแนะนำการลงทุน
+        และไม่รับประกันผลตอบแทนใด ๆ · ผู้พัฒนา: ณรงค์ ปรีดารัตน์
+      </footer>
+    </section>
+
+    <!-- ------------------------------------------------------- form side -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabLogin" role="tab" aria-selected="true">เข้าสู่ระบบ</button>
+          <button class="tab" id="tabRegister" role="tab" aria-selected="false">ทดลองใช้ 15 วัน</button>
+        </div>
+
+        <div class="card">
+          <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+          <!-- login -->
+          <form id="loginForm" class="stack" style="margin-top:14px" novalidate>
+            <div>
+              <h3 style="font-size:20px">ยินดีต้อนรับกลับ</h3>
+              <p class="small muted" style="margin-top:6px">กรอกอีเมลและรหัสผ่านเพื่อเข้าใช้งานบัญชีของคุณ</p>
+            </div>
+            <div class="field">
+              <label for="loginEmail">อีเมล</label>
+              <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@company.com" required>
+            </div>
+            <div class="field">
+              <label for="loginPassword">รหัสผ่าน</label>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">เข้าสู่ระบบ</button>
+            <p class="small muted center">ยังไม่มีบัญชี? <a href="#" id="goRegister">เริ่มทดลองใช้ 15 วัน</a></p>
+          </form>
+
+          <!-- register -->
+          <form id="registerForm" class="stack hidden" style="margin-top:14px" novalidate>
+            <div>
+              <h3 style="font-size:20px">เริ่มทดลองใช้ 15 วัน</h3>
+              <p class="small muted" style="margin-top:6px">ใช้งานฟีเจอร์หลักได้เต็มรูปแบบ ไม่ต้องกรอกบัตรเครดิต</p>
+            </div>
+            <div class="field">
+              <label for="regName">ชื่อผู้ใช้งาน</label>
+              <input id="regName" name="name" type="text" autocomplete="name" placeholder="ชื่อ - นามสกุล" required>
+            </div>
+            <div class="field">
+              <label for="regEmail">อีเมล</label>
+              <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <div class="field">
+              <label for="regCompany">บริษัท / องค์กร <span class="muted">(ไม่บังคับ)</span></label>
+              <input id="regCompany" name="company" type="text" autocomplete="organization" placeholder="ชื่อบริษัท">
+            </div>
+            <div class="field">
+              <label for="regPassword">ตั้งรหัสผ่าน</label>
+              <input id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" required>
+              <span class="field-hint">ใช้อย่างน้อย 8 ตัวอักษร ผสมตัวเลขและตัวอักษรเพื่อความปลอดภัย</span>
+            </div>
+            <label class="small muted" style="display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start">
+              <input id="regAccept" type="checkbox" style="width:16px;height:16px;margin-top:4px" required>
+              <span>ข้าพเจ้ารับทราบว่าซอฟต์แวร์นี้เป็นเครื่องมือช่วยวิเคราะห์ ไม่ใช่คำแนะนำการลงทุน และไม่มีการรับประกันผลตอบแทน</span>
+            </label>
+            <button class="btn btn-primary btn-block" type="submit" id="registerSubmit">เริ่มทดลองใช้ฟรี 15 วัน</button>
+            <p class="small muted center">มีบัญชีอยู่แล้ว? <a href="#" id="goLogin">เข้าสู่ระบบ</a></p>
+          </form>
+        </div>
+
+        <p class="tiny muted center" style="margin-top:16px">
+          <a href="/pricing">ดูแพ็กเกจและราคา</a> · <a href="/">ไปที่คอนโซลระบบ</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/portal.js"></script>
+  <script>
+    (function () {
+      var P = window.NexoraPortal;
+      var notice = P.el("notice");
+      var loginForm = P.el("loginForm");
+      var registerForm = P.el("registerForm");
+      var tabLogin = P.el("tabLogin");
+      var tabRegister = P.el("tabRegister");
+
+      function showTab(which) {
+        var isRegister = which === "register";
+        tabRegister.classList.toggle("active", isRegister);
+        tabLogin.classList.toggle("active", !isRegister);
+        tabRegister.setAttribute("aria-selected", String(isRegister));
+        tabLogin.setAttribute("aria-selected", String(!isRegister));
+        registerForm.classList.toggle("hidden", !isRegister);
+        loginForm.classList.toggle("hidden", isRegister);
+        P.setNotice(notice, "");
+      }
+
+      tabLogin.addEventListener("click", function () { showTab("login"); });
+      tabRegister.addEventListener("click", function () { showTab("register"); });
+      P.el("goRegister").addEventListener("click", function (e) { e.preventDefault(); showTab("register"); });
+      P.el("goLogin").addEventListener("click", function (e) { e.preventDefault(); showTab("login"); });
+
+      var params = new URLSearchParams(location.search);
+      if (params.get("tab") === "register" || location.pathname === "/signup") showTab("register");
+      if (params.get("expired") === "1") P.setNotice(notice, "เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง", "");
+
+      var nextUrl = params.get("next") || "/dashboard";
+
+      function busy(button, isBusy, label) {
+        button.disabled = isBusy;
+        button.textContent = isBusy ? "กำลังดำเนินการ..." : label;
+      }
+
+      loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = P.el("loginSubmit");
+        P.setNotice(notice, "");
+        busy(button, true, "เข้าสู่ระบบ");
+        P.api.login(P.el("loginEmail").value.trim(), P.el("loginPassword").value)
+          .then(function () { location.href = nextUrl; })
+          .catch(function (err) {
+            P.setNotice(notice, err.message, "error");
+            busy(button, false, "เข้าสู่ระบบ");
+          });
+      });
+
+      registerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var button = P.el("registerSubmit");
+        P.setNotice(notice, "");
+        if (!P.el("regAccept").checked) {
+          P.setNotice(notice, "กรุณายอมรับข้อตกลงการใช้งานก่อนดำเนินการต่อ", "error");
+          return;
+        }
+        busy(button, true, "เริ่มทดลองใช้ฟรี 15 วัน");
+        P.api.register({
+          name: P.el("regName").value.trim(),
+          email: P.el("regEmail").value.trim(),
+          company: P.el("regCompany").value.trim(),
+          password: P.el("regPassword").value
+        })
+          .then(function () { location.href = nextUrl; })
+          .catch(function (err) {
+            P.setNotice(notice, err.message, "error");
+            busy(button, false, "เริ่มทดลองใช้ฟรี 15 วัน");
+          });
+      });
+
+      // already signed in -> go straight to the dashboard
+      P.api.session().then(function (data) {
+        if (data && data.authenticated) location.href = nextUrl;
+      }).catch(function () { /* offline is fine on this page */ });
+    })();
+  </script>
+</body>
+</html>

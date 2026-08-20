@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b16">
+  <title>NEXORA AI 16 BRAINS Forex Signal Center</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <img class="brand-mark" src="/assets/nexora-mark.png" alt="NEXORA logo">
+        <div class="brand-copy">
+          <strong>NEXORA</strong>
+          <span>AI TECHNOLOGY</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span><b>›</b></button>
+        <button class="nav-item" data-view="signals"><span class="nav-icon">◉</span><span>Signals</span><b>›</b></button>
+        <button class="nav-item" data-view="markets"><span class="nav-icon">▥</span><span>Markets</span><b>›</b></button>
+        <button class="nav-item" data-view="positions"><span class="nav-icon">▤</span><span>Open Positions</span><b>›</b></button>
+        <button class="nav-item" data-view="sessions"><span class="nav-icon">◫</span><span>Session Planner</span><b>›</b></button>
+        <button class="nav-item" data-view="brains"><span class="nav-icon">✺</span><span>AI Engine</span><b>›</b></button>
+        <button class="nav-item" data-view="telegram"><span class="nav-icon">➤</span><span>Telegram Alerts</span><b>›</b></button>
+        <button class="nav-item" data-view="risk"><span class="nav-icon">⬡</span><span>Risk Control</span><b>›</b></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">◫</span><span>Analytics</span><b>›</b></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span><b>›</b></button>
+      </nav>
+
+      <section class="developer-card">
+        <div class="portrait-wrap">
+          <img src="/assets/developer.png" alt="ณรงค์ ปรีดารัตน์">
+        </div>
+        <div class="developer-copy">
+          <small>ผู้พัฒนา</small>
+          <strong>ณรงค์ ปรีดารัตน์</strong>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="mini-logo">NEX<span>O</span>RA</div>
+        <small>AI TECHNOLOGY</small>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+          <div>
+            <h1>AI 16 BRAINS <em>Lnw</em> Forex Signal Center</h1>
+            <p>Powered by <span>NEXORA AI Technology</span></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="connection-block">
+            <span class="server-icon">▤</span>
+            <div>
+              <strong>MT5 / Exness</strong>
+              <small id="connectionText">CONNECTED</small>
+            </div>
+            <i class="signal-bars"><b></b><b></b><b></b></i>
+          </div>
+          <div class="clock-block"><strong id="liveClock">12:45:30</strong><small id="topbarTimezone">UTC+7</small></div>
+          <button class="icon-button" aria-label="Notifications">♢<span class="badge">3</span></button>
+          <button class="avatar-button" aria-label="Profile">●</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <section class="metric-grid">
+          <article class="metric-card blue">
+            <span>BALANCE</span>
+            <strong id="metricBalance">$ 25,430.68</strong>
+            <canvas class="sparkline" id="sparkBalance"></canvas>
+          </article>
+          <article class="metric-card blue">
+            <span>EQUITY</span>
+            <strong id="metricEquity">$ 26,187.42</strong>
+            <canvas class="sparkline" id="sparkEquity"></canvas>
+          </article>
+          <article class="metric-card green">
+            <span>TOTAL PROFIT</span>
+            <strong id="metricProfit">$ 4,187.42</strong>
+            <div class="metric-change" id="profitPct">+19.72%</div>
+            <canvas class="sparkline" id="sparkProfit"></canvas>
+          </article>
+          <article class="metric-card green">
+            <span>TODAY'S PROFIT</span>
+            <strong id="metricToday">$ 782.36</strong>
+            <div class="metric-change" id="todayPct">+2.98%</div>
+            <canvas class="sparkline" id="sparkToday"></canvas>
+          </article>
+          <article class="ratio-card">
+            <span>BUY / SELL RATIO</span>
+            <div class="ratio-animals">
+              <div class="bull"><b>♉</b><strong id="buyRatio">63%</strong><small>BUY</small></div>
+              <div class="bear"><b>♊</b><strong id="sellRatio">37%</strong><small>SELL</small></div>
+            </div>
+            <div class="ratio-bar"><i id="buyRatioBar"></i><b id="sellRatioBar"></b></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid upper-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header chart-header">
+              <div class="symbol-controls">
+                <select id="symbolSelect" aria-label="Trading symbol"></select>
+                <select id="timeframeSelect" aria-label="Timeframe">
+                  <option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option>
+                </select>
+              </div>
+              <div class="ohlc" id="ohlcText">O 1.08745 H 1.08792 L 1.08721 C 1.08763 +0.00018 (+0.02%)</div>
+              <div class="chart-tools"><button>ƒ</button><button>⌁</button><button>⋮</button></div>
+            </div>
+            <div class="chart-layout">
+              <div class="chart-sidebar-tools">
+                <button>＋</button><button>╱</button><button>⌁</button><button>T</button><button>◇</button><button>☰</button>
+              </div>
+              <canvas id="tradingChart" class="trading-chart" aria-label="Forex chart"></canvas>
+            </div>
+            <div class="chart-footer">
+              <div class="timeframe-buttons">
+                <button data-tf="M1">1m</button><button data-tf="M5">5m</button><button class="active" data-tf="M15">15m</button><button data-tf="M30">30m</button><button data-tf="H1">1h</button><button data-tf="H4">4h</button><button data-tf="D1">D</button>
+              </div>
+              <div class="chart-status"><span id="chartPrice">1.08763</span><small id="chartChange">+0.02%</small></div>
+            </div>
+          </article>
+
+          <div class="trade-column">
+            <article class="panel art-panel">
+              <div class="panel-header"><h3>ATR/ART LOGIC</h3></div>
+              <dl class="art-list">
+                <div><dt>ATR(14)</dt><dd id="atrValue">0.00085</dd></div>
+                <div><dt>ART Score</dt><dd><strong id="artScore">72</strong> / 100</dd></div>
+                <div><dt>Volatility Score</dt><dd id="volatilityScore">6.8 / 10</dd></div>
+                <div><dt>Trend Strength</dt><dd><span class="inline-progress"><i id="trendProgress"></i></span><b id="trendStrength">78%</b></dd></div>
+                <div><dt>Market Regime</dt><dd class="positive" id="marketRegime">TRENDING</dd></div>
+                <div><dt>Recommended SL</dt><dd class="negative" id="recommendedSl">85 Pips</dd></div>
+                <div><dt>Recommended TP</dt><dd class="positive" id="recommendedTp">170 Pips</dd></div>
+              </dl>
+            </article>
+
+            <article class="trade-controls">
+              <button class="trade-button buy" data-action="BUY"><span>↑</span> BUY</button>
+              <button class="trade-button sell" data-action="SELL"><span>↓</span> SELL</button>
+              <button class="trade-button close" id="closeSelected">CLOSE</button>
+              <button class="trade-button close" id="closeAll">CLOSE ALL</button>
+              <button class="trade-button pending" data-action="PENDING">PENDING ORDER</button>
+              <label class="autotrade-row"><span>AUTOTRADE</span><input type="checkbox" id="autotradeToggle"><i></i></label>
+            </article>
+          </div>
+
+          <div class="right-stack">
+            <article class="panel positions-panel compact">
+              <div class="panel-header"><h3>OPEN POSITIONS</h3><button class="link-button" data-view-target="positions">View All</button></div>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead><tr><th>Symbol</th><th>Direction</th><th>Lot</th><th>Entry</th><th>SL</th><th>TP</th><th>P/L (USD)</th></tr></thead>
+                  <tbody id="positionsBody"></tbody>
+                  <tfoot><tr><td colspan="6">TOTAL P/L</td><td id="positionsTotal">+0.00 USD</td></tr></tfoot>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel session-panel compact">
+              <div class="panel-header"><h3>SESSION PLANNER</h3><span id="compactSessionTz">UTC+7</span></div>
+              <div class="sessions" id="sessionRows"></div>
+              <div class="session-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span><i id="sessionNow"></i></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-grid lower-grid">
+          <article class="panel signal-panel">
+            <div class="panel-header"><h3>SIGNAL STRENGTH (RANKED)</h3></div>
+            <div class="gauge-row" id="signalGauges"></div>
+            <div class="gauge-legend"><span class="very" style="color:#18ee77">■ BUY<small>สัญญาณซื้อ</small></span><span class="weak" style="color:#ff3d48">■ SELL<small>สัญญาณขาย</small></span><span style="color:#9eb0bc">■ SIDEWAYS<small>รอชัดเจน</small></span></div>
+          </article>
+
+          <article class="panel assets-panel">
+            <div class="panel-header"><h3>ASSET UNIVERSE (16 ASSETS)</h3></div>
+            <div class="asset-tabs">
+              <button class="active" data-group="FOREX">FOREX (10)</button><button data-group="GOLD">GOLD (2)</button><button data-group="CRYPTO">CRYPTO (2)</button><button data-group="OIL">OIL (2)</button>
+            </div>
+            <div class="asset-toggle-grid" id="assetToggles"></div>
+          </article>
+
+          <article class="panel priority-panel">
+            <div class="panel-header"><h3>PRIORITY MATRIX</h3><span>ⓘ</span></div>
+            <div class="priority-grid" id="priorityGrid"></div>
+          </article>
+        </section>
+
+        <section class="panel brain-strip">
+          <div class="brain-strip-title">AI ENGINE 16 BRAINS</div>
+          <div class="brain-grid" id="brainGrid"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-signals">
+        <div class="page-heading"><div><span>AI SIGNAL CENTER</span><h2>สัญญาณซื้อขายเรียงตามความมั่นใจ</h2></div><button class="primary-button" id="refreshSignals">Refresh Signals</button></div>
+        <div class="page-grid two-one">
+          <article class="panel large-page-panel">
+            <div class="panel-header"><h3>REAL-TIME SIGNALS</h3><span id="signalsUpdated">Live</span></div>
+            <div class="signal-table" id="signalTable"></div>
+          </article>
+          <article class="panel large-page-panel">
+            <div class="panel-header"><h3>TOP CONFIDENCE</h3></div>
+            <div class="big-gauge-stack" id="bigGaugeStack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-markets">
+        <div class="page-heading"><div><span>MARKET UNIVERSE</span><h2>เปิด–ปิดสินทรัพย์ที่ให้ AI สแกน</h2></div><button class="primary-button" id="enableAllAssets">Enable All</button></div>
+        <article class="panel large-page-panel"><div class="market-cards" id="marketCards"></div></article>
+      </section>
+
+      <section class="view" id="view-positions">
+        <div class="page-heading"><div><span>TRADE MANAGEMENT</span><h2>Open Positions & Pending Orders</h2></div><button class="danger-button" id="pageCloseAll">Close All</button></div>
+        <div class="page-grid">
+          <article class="panel large-page-panel">
+            <div class="panel-header"><h3>OPEN POSITIONS</h3><span id="positionCount">0 positions</span></div>
+            <div class="table-wrap"><table class="full-table"><thead><tr><th>Ticket</th><th>Symbol</th><th>Direction</th><th>Lot</th><th>Entry</th><th>SL</th><th>TP</th><th>P/L</th><th>Action</th></tr></thead><tbody id="positionsFullBody"></tbody></table></div>
+          </article>
+          <article class="panel large-page-panel">
+            <div class="panel-header"><h3>PENDING ORDERS</h3><span id="pendingCount">0 orders</span></div>
+            <div class="table-wrap"><table class="full-table"><thead><tr><th>Ticket</th><th>Symbol</th><th>Type</th><th>Lot</th><th>Price</th><th>SL</th><th>TP</th></tr></thead><tbody id="pendingBody"></tbody></table></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-sessions">
+        <div class="page-heading"><div><span>SESSION PLANNER</span><h2>วางแผนเวลาตลาด Forex</h2></div><div class="live-pill" id="sessionsLivePill">UTC+7 LIVE</div></div>
+        
+        <div class="page-grid two-one" style="margin-bottom: 20px;">
+          <article class="panel form-panel">
+            <div class="panel-header"><h3>AUTOTRADE TRADING HOURS (24-HOUR FORMAT)</h3></div>
+            <div class="form-row">
+              <label>Start Time (HH:MM 24ชม.)
+                <input id="tradeTimeStart" type="text" pattern="^([01]\d|2[0-3]):[0-5]\d$" placeholder="00:00" maxlength="5" autocomplete="off" style="letter-spacing:1.5px;font-family:monospace;font-size:16px;text-align:center;font-weight:bold;">
+              </label>
+              <label>End Time (HH:MM 24ชม.)
+                <input id="tradeTimeEnd" type="text" pattern="^([01]\d|2[0-3]):[0-5]\d$" placeholder="23:59" maxlength="5" autocomplete="off" style="letter-spacing:1.5px;font-family:monospace;font-size:16px;text-align:center;font-weight:bold;">
+              </label>
+            </div>
+            <div class="form-actions" style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="secondary-button" id="setCurrentTimeStart" style="flex:1;">📍 ใช้เวลาปัจจุบันของเครื่อง</button>
+              <button class="primary-button" id="saveTradingHours" style="flex:1;">Save Trading Hours</button>
+            </div>
+          </article>
+          <article class="panel form-panel" style="display:flex;flex-direction:column;justify-content:center;padding:16px;">
+            <div class="instruction-box" style="margin:0;">
+              <p>⏰ <b>ระบบ AutoTrade จะทำงานเฉพาะในช่วงเวลา 24 ชม. ที่กำหนดเท่านั้น</b> (ยึดตามเวลาของเครื่อง Server/Local)</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel large-page-panel">
+          <div class="world-clock-grid" id="worldClocks"></div>
+          <div class="session-timeline-large" id="sessionTimelineLarge"></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-brains">
+        <div class="page-heading"><div><span>AI ENGINE</span><h2>16 BRAINS Decision Matrix</h2></div><div class="live-pill">16 / 16 ONLINE</div></div>
+        <div class="brain-page-grid" id="brainPageGrid"></div>
+      </section>
+
+      <section class="view" id="view-telegram">
+        <div class="page-heading"><div><span>TELEGRAM ALERTS</span><h2>ตั้งค่าการแจ้งเตือนสัญญาณและออเดอร์</h2></div><div class="telegram-logo">➤</div></div>
+        <div class="page-grid two-one">
+          <article class="panel form-panel">
+            <div class="panel-header"><h3>BOT CONFIGURATION</h3></div>
+            <label>Bot Token<input id="telegramToken" type="password" placeholder="123456789:AA..." autocomplete="off"></label>
+            <label>Chat ID<input id="telegramChatId" type="text" placeholder="-100xxxxxxxxxx"></label>
+            <label class="inline-check"><input id="telegramEnabled" type="checkbox"><span>Enable Telegram alerts</span></label>
+            <div class="form-actions"><button class="primary-button" id="saveTelegram">Save Settings</button><button class="secondary-button" id="testTelegram">Send Test</button></div>
+          </article>
+          <article class="panel form-panel">
+            <div class="panel-header"><h3>ALERT PREVIEW</h3></div>
+            <div class="telegram-preview"><strong>🚀 NEXORA AI 16 BRAINS</strong><span>EURUSD — BUY</span><p>Confidence: 92%<br>Entry: 1.08763<br>SL: 1.08263<br>TP: 1.09263</p><small>ATR/ART Decision Logic</small></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-risk">
+        <div class="page-heading">
+          <div>
+            <span>RISK CONTROL & PROFIT TARGET SHEET</span>
+            <h2>ตารางควบคุมความเสี่ยงและเป้ากำไร (Interactive Control Sheet)</h2>
+          </div>
+          <div class="header-action-group">
+            <button class="secondary-button" id="exportRiskCsv">📥 Export Risk Sheet (.csv)</button>
+            <button class="primary-button" id="saveRisk">💾 Save Risk Settings</button>
+          </div>
+        </div>
+
+        <!-- Presets Toolbar -->
+        <div class="risk-presets-bar">
+          <span class="presets-label">⚡ QUICK PRESETS:</span>
+          <button class="preset-btn" data-preset="conservative">🛡️ Conservative (0.5% Risk)</button>
+          <button class="preset-btn active" data-preset="moderate">⚖️ Moderate (1.0% Risk)</button>
+          <button class="preset-btn" data-preset="aggressive">🔥 Aggressive (2.0% Risk)</button>
+          <button class="preset-btn" data-preset="scalper">⚡ Scalper Mode ($25 Target)</button>
+        </div>
+
+        <!-- Interactive Sheet Grid -->
+        <div class="risk-sheet-container">
+          <article class="panel sheet-panel">
+            <div class="panel-header">
+              <h3>📊 RISK & PROFIT CONTROL MATRIX SHEET (ตารางคำนวณความเสี่ยงและเป้ากำไร)</h3>
+              <span class="sheet-badge">LIVE SYNCHRONIZED</span>
+            </div>
+
+            <div class="sheet-summary-cards">
+              <div class="sheet-metric-card blue">
+                <small>ACCOUNT BALANCE</small>
+                <strong id="sheetBalance">$ 25,430.68</strong>
+                <span>ความเสี่ยงต่อไม้: <b id="sheetRiskPerTradeUsd">$ 254.31</b></span>
+              </div>
+              <div class="sheet-metric-card green">
+                <small>CLOSE ALL PROFIT TARGET</small>
+                <strong id="sheetProfitTarget">$ 50.00</strong>
+                <span>เป้าหมายกำไร: <b id="sheetProfitTargetPct">+0.20%</b> พอร์ต</span>
+              </div>
+              <div class="sheet-metric-card gold">
+                <small>DEFAULT LOT SIZE</small>
+                <strong id="sheetDefaultLot">0.10 Lot</strong>
+                <span>การจัดสรร Lot ตาม Risk & Priority</span>
+              </div>
+              <div class="sheet-metric-card red">
+                <small>MAX PORTFOLIO EXPOSURE</small>
+                <strong id="sheetMaxExposure">$ 1,271.53</strong>
+                <span>เสี่ยงรวมสูงสุด (5 ไม้): <b id="sheetMaxExposurePct">5.0%</b></span>
+              </div>
+              <div class="sheet-metric-card purple">
+                <small>POST-CLOSE COOLDOWN</small>
+                <strong id="sheetCooldownText">5 SEC</strong>
+                <span>หยุดพักก่อนเปิดออเดอร์ถัดไป</span>
+              </div>
+            </div>
+
+            <!-- Main Control Parameters Table (Spreadsheet View) -->
+            <div class="table-wrap sheet-table-wrap">
+              <table class="sheet-table">
+                <thead>
+                  <tr>
+                    <th>PARAMETER (รายการควบคุม)</th>
+                    <th>SETTING VALUE</th>
+                    <th>CALCULATED METRIC (ผลคำนวณ)</th>
+                    <th>IMPACT / RULE LOGIC</th>
+                    <th>ACTION CONTROL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>🎯 CLOSE ALL TOTAL PROFIT $</strong>
+                        <small>เป้ากำไรปิดทุกออเดอร์อัตโนมัติ (Basket TP)</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <output id="tpTargetOutput" class="sheet-val-badge green">30 USD</output>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetTpTargetCalc" class="sheet-calc-val">+0.12% ของ Balance</span>
+                    </td>
+                    <td><span class="tag tag-green">Basket TP</span> ปิดยกพอร์ตเมื่อกำไรสะสมถึงเป้า</td>
+                    <td>
+                      <input class="sheet-range" id="tpTargetRange" type="range" min="0" max="500" value="30">
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>🛡️ BASKET STOP LOSS $</strong>
+                        <small>ตัดขาดทุนยกพอร์ตเมื่อติดลบถึงเกณฑ์ (Drawdown Cut)</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <output id="slTargetOutput" class="sheet-val-badge red">30 USD</output>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetSlTargetCalc" class="sheet-calc-val">ตัดขาดทุนเมื่อติดลบ -$30.00</span>
+                    </td>
+                    <td><span class="tag tag-red">Basket SL</span> ป้องกันการโดนลากจนพอร์ตแตก</td>
+                    <td>
+                      <input class="sheet-range" id="slTargetRange" type="range" min="0" max="500" value="30">
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>🛑 DAILY LOSS LIMIT $</strong>
+                        <small>Circuit Breaker: หยุดเทรดทั้งวันเมื่อยอดขาดทุนสะสมถึงเกณฑ์</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <output id="dailyLossOutput" class="sheet-val-badge red">50 USD</output>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetDailyLossCalc" class="sheet-calc-val">จำกัดขาดทุนสูงสุด $50.00 / วัน</span>
+                    </td>
+                    <td><span class="tag tag-orange">Circuit Breaker</span> พักบอท 24 ชม. เมื่อถึงลิมิต</td>
+                    <td>
+                      <input class="sheet-range" id="dailyLossRange" type="range" min="0" max="1000" value="50">
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>⚡ SMART DYNAMIC LOT SIZING</strong>
+                        <small>คำนวณขนาด Lot อัตโนมัติตาม Equity และ Risk %</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="dynamicLotToggle" checked> <b id="dynamicLotStatus" style="color:#20a9ff;">ON</b></label>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetDynamicLotCalc" class="sheet-calc-val">Lot ปรับตาม Equity & SL Distance</span>
+                    </td>
+                    <td><span class="tag tag-blue">Smart MM</span> ไม่เปิด Lot ใหญ่เกินเงินทุน</td>
+                    <td>
+                      <small style="color:var(--muted, #8ea6b8);">ความปลอดภัยสูงสุด</small>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>🛡️ TRADE RISK (%)</strong>
+                        <small>เปอร์เซ็นต์ความเสี่ยงต่อ 1 ออเดอร์</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <output id="riskOutput" class="sheet-val-badge blue">1.0%</output>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetRiskCalc" class="sheet-calc-val">$ 254.31 ต่อออเดอร์</span>
+                    </td>
+                    <td><span class="tag tag-blue">Risk Sizing</span> ควบคุมขนาดความเสี่ยงสูงสุดต่อไม้</td>
+                    <td>
+                      <input class="sheet-range" id="riskRange" type="range" min="0.1" max="10" step="0.1" value="1">
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>📦 DEFAULT LOT SIZE</strong>
+                        <small>ขนาด Lot มาตรฐานเริ่มต้น</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <input id="lotInput" class="sheet-num-input" type="number" min="0.01" max="10" step="0.01" value="0.10">
+                        <span class="unit">Lot</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetLotCalc" class="sheet-calc-val">Marg. Exposure ~$10.00 / Pip</span>
+                    </td>
+                    <td><span class="tag tag-gold">Position Size</span> ใช้เป็นฐานคำนวณคูณตาม Priority</td>
+                    <td>
+                      <div class="quick-lot-btns">
+                        <button class="mini-btn" data-set-lot="0.01">0.01</button>
+                        <button class="mini-btn" data-set-lot="0.05">0.05</button>
+                        <button class="mini-btn" data-set-lot="0.10">0.10</button>
+                        <button class="mini-btn" data-set-lot="0.25">0.25</button>
+                        <button class="mini-btn" data-set-lot="0.50">0.50</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>🔢 MAX OPEN ORDERS</strong>
+                        <small>จำกัดจำนวนออเดอร์เปิดพร้อมกัน</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <output id="maxOrdersOutput" class="sheet-val-badge gold">5 ORDERS</output>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetMaxOrdersCalc" class="sheet-calc-val">Max Exposure $ 1,271.53 (5.0%)</span>
+                    </td>
+                    <td><span class="tag tag-orange">Over-trading Guard</span> ป้องกันเปิดไม้ซ้อนเกินกำหนด</td>
+                    <td>
+                      <input class="sheet-range" id="maxOrdersRange" type="range" min="1" max="30" step="1" value="5">
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="sheet-param-cell">
+                        <strong>⏱️ POST-CLOSE COOLDOWN</strong>
+                        <small>เวลาหยุดพักหลังปิดออเดอร์ (วินาที)</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="sheet-input-group">
+                        <output id="cooldownOutput" class="sheet-val-badge purple">5 SEC</output>
+                      </div>
+                    </td>
+                    <td>
+                      <span id="sheetCooldownCalc" class="sheet-calc-val">พักระบบ 5 วินาทีก่อนออกไม้ถัดไป</span>
+                    </td>
+                    <td><span class="tag tag-purple">Safety Cooldown</span> ป้องกัน AI เข้าออเดอร์ถี่เกินไป</td>
+                    <td>
+                      <input class="sheet-range" id="cooldownRange" type="range" min="0" max="3600" step="1" value="5">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Priority Confidence Matrix Section -->
+            <div class="sheet-sub-header">
+              <h4>🎯 PRIORITY CONFIDENCE MATRIX (ตารางเกณฑ์ความเชื่อมั่นการเข้าออเดอร์)</h4>
+              <small>ปรับแต่งระดับเปอร์เซ็นต์ความมั่นใจ AI (16 BRAINS) เพื่ออนุมัติคำสั่งซื้อขาย</small>
+            </div>
+
+            <div class="table-wrap sheet-table-wrap">
+              <table class="sheet-table priority-matrix-table">
+                <thead>
+                  <tr>
+                    <th>PRIORITY TIER</th>
+                    <th>CONFIDENCE THRESHOLD (%)</th>
+                    <th>LOT ALLOCATION MULTIPLIER</th>
+                    <th>ESTIMATED LOT</th>
+                    <th>RISK PER TRADE ($)</th>
+                    <th>RECOMMENDED STRATEGY</th>
+                  </tr>
+                </thead>
+                <tbody id="riskPriorityTableBody">
+                  <!-- Generated dynamically in app.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Profit Projection Matrix Section -->
+            <div class="sheet-sub-header">
+              <h4>📈 TARGET PROFIT PROJECTION MATRIX (ตารางประมาณการเป้าหมายกำไรพอร์ต)</h4>
+              <small>ประมาณการณ์ผลตอบแทนและเป้า Close All ตามระดับการเติบโตพอร์ต</small>
+            </div>
+
+            <div class="table-wrap sheet-table-wrap">
+              <table class="sheet-table projection-table">
+                <thead>
+                  <tr>
+                    <th>GROWTH TARGET</th>
+                    <th>TOTAL PROFIT ($)</th>
+                    <th>TARGET EQUITY ($)</th>
+                    <th>REQUIRED WINNING TRADES</th>
+                    <th>AUTO CLOSE ALL RULE</th>
+                    <th>RISK / REWARD RATIO</th>
+                  </tr>
+                </thead>
+                <tbody id="profitProjectionBody">
+                  <!-- Generated dynamically in app.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Asset Position Sizing Grid -->
+            <div class="sheet-sub-header">
+              <h4>⚖️ ASSET CATEGORY POSITION SIZING MATRIX (ตารางคำนวณ Lot ตามกลุ่มสินทรัพย์)</h4>
+              <small>คำนวณขนาด Lot ที่เหมาะสมกับค่าผันผวน (ATR / SL Pips) ในแต่ละกลุ่มสินทรัพย์</small>
+            </div>
+
+            <div class="table-wrap sheet-table-wrap">
+              <table class="sheet-table asset-sizing-table">
+                <thead>
+                  <tr>
+                    <th>ASSET CATEGORY</th>
+                    <th>DEFAULT SYMBOLS</th>
+                    <th>TYPICAL SL (PIPS)</th>
+                    <th>CALCULATED LOT (1% RISK)</th>
+                    <th>RECOMMENDED MAX ORDERS</th>
+                    <th>VOLATILITY RISK</th>
+                  </tr>
+                </thead>
+                <tbody id="assetSizingBody">
+                  <!-- Generated dynamically in app.js -->
+                </tbody>
+              </table>
+            </div>
+
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="page-heading"><div><span>ANALYTICS</span><h2>AI Performance & Trading Statistics</h2></div><div class="live-pill">30 DAYS</div></div>
+        <div class="analytics-grid">
+          <article class="metric-card blue"><span>WIN RATE</span><strong>76.4%</strong><canvas class="sparkline" id="sparkWin"></canvas></article>
+          <article class="metric-card green"><span>PROFIT FACTOR</span><strong>2.18</strong><canvas class="sparkline" id="sparkFactor"></canvas></article>
+          <article class="metric-card gold"><span>AVG. CONFIDENCE</span><strong>81.7%</strong><canvas class="sparkline" id="sparkConfidence"></canvas></article>
+          <article class="metric-card red"><span>MAX DRAWDOWN</span><strong>4.2%</strong><canvas class="sparkline" id="sparkDrawdown"></canvas></article>
+        </div>
+        <article class="panel large-page-panel"><div class="panel-header"><h3>AI BRAIN PERFORMANCE</h3></div><div class="performance-bars" id="performanceBars"></div></article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><span>SYSTEM SETTINGS</span><h2>MT5 / Exness Connection</h2></div><button class="primary-button" id="connectMt5">Connect MT5</button></div>
+        <div class="page-grid two-one">
+          <article class="panel form-panel">
+            <div class="panel-header"><h3>CONNECTION STATUS</h3></div>
+            <div class="connection-diagnostic"><i id="settingsConnectionDot"></i><div><strong id="settingsConnectionTitle">DEMO MODE</strong><p id="settingsConnectionMessage">NEXORA simulator connected</p></div></div>
+            <div class="instruction-box">
+              <strong>Live MT5 configuration</strong>
+              <p>กรอกข้อมูลในไฟล์ <code>.env</code> แล้วเปิดด้วย <code>START_LIVE_MT5.bat</code> ระบบจะไม่แสดงรหัสผ่านบนหน้าเว็บ</p>
+            </div>
+          </article>
+          <article class="panel form-panel">
+            <div class="panel-header"><h3>UI INFORMATION</h3></div>
+            <dl class="settings-list"><div><dt>Platform</dt><dd>NEXORA AI 16 BRAINS</dd></div><div><dt>Backend</dt><dd>Python HTTP API</dd></div><div><dt>Responsive</dt><dd>PC / Tablet / Mobile</dd></div><div><dt>Developer</dt><dd>ณรงค์ ปรีดารัตน์</dd></div></dl>
+          </article>
+        </div>
+      </section>
+    </main>
+
+
+  </div>
+
+  <div class="modal-backdrop" id="tradeModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tradeModalTitle">
+      <button class="modal-close" id="tradeModalClose">×</button>
+      <span class="modal-kicker">NEXORA QUICK TRADE</span>
+      <h2 id="tradeModalTitle">BUY ORDER</h2>
+      <div class="form-row">
+        <label>Symbol<select id="modalSymbol"></select></label>
+        <label>Lot<input id="modalLot" type="number" min="0.01" max="10" step="0.01" value="0.10"></label>
+      </div>
+      <div id="pendingFields" class="pending-fields hidden">
+        <label>Pending Type<select id="pendingType"><option>BUY_LIMIT</option><option>SELL_LIMIT</option><option>BUY_STOP</option><option>SELL_STOP</option></select></label>
+        <label>Entry Price<input id="pendingPrice" type="number" step="0.00001" placeholder="Auto"></label>
+      </div>
+      <div class="modal-preview"><span>ATR/ART Auto SL/TP</span><b id="modalPricePreview">Market price</b></div>
+      <button class="modal-submit buy" id="tradeModalSubmit">CONFIRM BUY</button>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

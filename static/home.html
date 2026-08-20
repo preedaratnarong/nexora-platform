@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b16">
+  <title>NEXORA AI 16 BRAINS</title>
+  <link rel="stylesheet" href="/portal.css">
+  <style>
+    .home-hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, rgba(15,140,255,.15) 0%, rgba(0,200,255,.08) 100%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-content h1 { font-size: clamp(32px, 6vw, 48px); margin-bottom: 12px; }
+    .hero-content p { font-size: 18px; color: var(--muted); margin-bottom: 40px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .nav-card {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 20px;
+      background: var(--panel); text-decoration: none; color: inherit; transition: all .18s ease;
+      display: grid; gap: 12px; align-content: start;
+    }
+    .nav-card:hover { border-color: var(--line-strong); background: var(--panel-2); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .nav-card .icon { font-size: 32px; }
+    .nav-card h3 { font-size: 18px; margin: 0; }
+    .nav-card p { font-size: 14px; color: var(--muted); margin: 0; }
+    .nav-card .arrow { margin-top: 8px; color: var(--blue); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="portal-top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/assets/nexora-mark.png" alt="NEXORA">
+        <span class="brand-text">
+          <strong>NEXORA</strong>
+          <span>AI TECHNOLOGY</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <section class="home-hero">
+    <div class="hero-content">
+      <h1>NEXORA AI 16 BRAINS</h1>
+      <p>ระบบติดตามราคา วิเคราะห์สัญญาณเชิงเทคนิค และควบคุมความเสี่ยง</p>
+
+      <div class="nav-grid">
+        <a href="/console" class="nav-card">
+          <div class="icon">📊</div>
+          <h3>Trading Console</h3>
+          <p>Dashboard และคอนโซลเทรดแบบเดิม</p>
+          <span class="arrow">→ เข้าไป</span>
+        </a>
+
+        <a href="/pricing" class="nav-card">
+          <div class="icon">💳</div>
+          <h3>Pricing & Packages</h3>
+          <p>ดูแพ็กเกจราคา 3 ระดับ ทดลองใช้ฟรี 15 วัน</p>
+          <span class="arrow">→ ดูแพ็กเกจ</span>
+        </a>
+
+        <a href="/login" class="nav-card">
+          <div class="icon">🔐</div>
+          <h3>Sign In / Sign Up</h3>
+          <p>เข้าสู่ระบบ หรือสมัครทดลองใช้ฟรี</p>
+          <span class="arrow">→ ดำเนินการ</span>
+        </a>
+
+        <a href="/dashboard" class="nav-card">
+          <div class="icon">👤</div>
+          <h3>My Account</h3>
+          <p>แดชบอร์ดบัญชี สิทธิ์การใช้งาน ประวัติคำสั่งซื้อ</p>
+          <span class="arrow">→ ไปที่</span>
+        </a>
+      </div>
+
+      <p class="small muted">
+        เลือกหน้าข้างต้น หรือพิมพ์ URL ตรงใน address bar
+      </p>
+    </div>
+  </section>
+
+  <footer class="portal-foot">
+    <div class="wrap">
+      <span>© 2024-2026 NEXORA AI TECHNOLOGY · Developer: Noprawat Preedarat</span>
+    </div>
+  </footer>
+</body>
+</html>

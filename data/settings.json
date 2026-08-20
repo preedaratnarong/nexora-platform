@@ -1,0 +1,115 @@
+{
+  "assets": [
+    {
+      "symbol": "EURUSD",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "GBPUSD",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "USDJPY",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "AUDUSD",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "NZDUSD",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "USDCHF",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "USDCAD",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "EURJPY",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "GBPJPY",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "EURGBP",
+      "group": "FOREX",
+      "enabled": true
+    },
+    {
+      "symbol": "XAUUSD",
+      "group": "GOLD",
+      "enabled": true
+    },
+    {
+      "symbol": "XAGUSD",
+      "group": "GOLD",
+      "enabled": true
+    },
+    {
+      "symbol": "BTCUSD",
+      "group": "CRYPTO",
+      "enabled": true
+    },
+    {
+      "symbol": "ETHUSD",
+      "group": "CRYPTO",
+      "enabled": true
+    },
+    {
+      "symbol": "UKOIL",
+      "group": "OIL",
+      "enabled": true
+    },
+    {
+      "symbol": "USOIL",
+      "group": "OIL",
+      "enabled": true
+    }
+  ],
+  "priority_confidence": {
+    "PRIORITY_1": 80,
+    "PRIORITY_2": 68,
+    "PRIORITY_3": 62
+  },
+  "tp_target_usd": 100.0,
+  "sl_target_usd": 30.0,
+  "daily_loss_limit_usd": 50.0,
+  "use_dynamic_lot": true,
+  "risk_percent": 2.0,
+  "default_lot": 0.2,
+  "atr_sl_mult": 1.5,
+  "atr_tp_mult": 2.5,
+  "loss_cooldown_minutes": 15,
+  "max_positions": 5,
+  "cooldown_seconds": 0,
+  "autotrade": true,
+  "trading_hours": {
+    "start": "14:00",
+    "end": "23:59"
+  },
+  "telegram": {
+    "enabled": false,
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "ui": {
+    "timezone": "UTC+7",
+    "default_symbol": "EURUSD",
+    "default_timeframe": "M15"
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b16">
+  <title>Payment Success — NEXORA</title>
+  <link rel="icon" href="/assets/nexora-mark.png">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+  <section style="min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center">
+    <div style="max-width:520px">
+      <div style="font-size:64px;margin-bottom:20px">✓</div>
+      <h1 style="font-size:32px;margin-bottom:12px">Payment Successful</h1>
+      <p class="muted" style="margin-bottom:30px">Your subscription has been activated. You can now access all features.</p>
+
+      <div id="verifying" class="notice">Verifying payment...</div>
+      <div id="success" class="notice ok hidden" style="margin-bottom:20px">Order activated successfully</div>
+      <div id="error" class="notice error hidden" style="margin-bottom:20px"></div>
+
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+        <a href="/" class="btn btn-ghost">Open Console</a>
+      </div>
+
+      <p class="small muted" style="margin-top:20px;max-width:480px;margin-left:auto;margin-right:auto">
+        If you don't see your subscription activated, check your email or contact support.
+      </p>
+    </div>
+  </section>
+
+  <script src="/portal.js"></script>
+  <script>
+    (function() {
+      var P = window.NexoraPortal;
+      var params = new URLSearchParams(location.search);
+      var sessionId = params.get('session_id');
+
+      if (!sessionId) {
+        P.el('verifying').classList.add('hidden');
+        P.el('error').textContent = 'No payment session found';
+        P.el('error').classList.remove('hidden');
+        return;
+      }
+
+      P.api.stripe.verify(sessionId)
+        .then(function() {
+          P.el('verifying').classList.add('hidden');
+          P.el('success').classList.remove('hidden');
+        })
+        .catch(function(err) {
+          P.el('verifying').classList.add('hidden');
+          P.el('error').textContent = err.message;
+          P.el('error').classList.remove('hidden');
+        });
+    })();
+  </script>
+</body>
+</html>

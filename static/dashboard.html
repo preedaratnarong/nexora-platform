@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b16">
+  <meta name="robots" content="noindex">
+  <title>แดชบอร์ดบัญชี — NEXORA AI 16 BRAINS</title>
+  <link rel="icon" href="/assets/nexora-mark.png">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+
+  <header class="portal-top">
+    <div class="wrap">
+      <a class="brand" href="/dashboard">
+        <img src="/assets/nexora-mark.png" alt="โลโก้ NEXORA">
+        <span class="brand-text">
+          <strong>NEXORA</strong>
+          <span>AI TECHNOLOGY</span>
+        </span>
+      </a>
+      <nav class="portal-nav">
+        <a class="link" href="/">คอนโซลระบบ</a>
+        <a class="link" href="/pricing">แพ็กเกจ</a>
+        <button class="btn btn-quiet btn-sm" id="logoutBtn" type="button">ออกจากระบบ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap dash" id="dash" hidden>
+
+    <!-- ------------------------------------------------------- greeting -->
+    <section class="dash-hello">
+      <div>
+        <p class="small muted" id="todayLine"></p>
+        <h1 id="helloName">สวัสดี</h1>
+        <p class="muted small" style="margin-top:4px">ภาพรวมบัญชีและสิทธิ์การใช้งานซอฟต์แวร์ของคุณ</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="/">เปิดคอนโซลระบบ</a>
+        <a class="btn btn-primary" href="/pricing" id="planCta">ดูแพ็กเกจ</a>
+      </div>
+    </section>
+
+    <div id="topNotice"></div>
+
+    <!-- ---------------------------------------------------------- stats -->
+    <section class="stat-grid">
+      <article class="stat accent">
+        <span class="label">สถานะการใช้งาน</span>
+        <span class="value" id="statStatus">—</span>
+        <span class="foot" id="statStatusFoot">—</span>
+      </article>
+      <article class="stat">
+        <span class="label">วันคงเหลือ</span>
+        <span class="value" id="statDays">—</span>
+        <div class="bar" id="statBar"><i style="width:0%"></i></div>
+        <span class="foot" id="statDaysFoot">—</span>
+      </article>
+      <article class="stat">
+        <span class="label">โหมดการทำงานของระบบ</span>
+        <span class="value" id="statMode">—</span>
+        <span class="foot" id="statModeFoot">โหมดจำลองจะไม่ส่งคำสั่งไปยังโบรกเกอร์</span>
+      </article>
+      <article class="stat">
+        <span class="label">การเชื่อมต่อ MetaTrader 5</span>
+        <span class="value" id="statMt5">—</span>
+        <span class="foot" id="statMt5Foot">—</span>
+      </article>
+    </section>
+
+    <!-- ----------------------------------------------------------- body -->
+    <div class="dash-cols">
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <h3>เริ่มใช้งานใน 4 ขั้นตอน</h3>
+            <span class="chip"><i class="dot"></i> คู่มือแบบย่อ</span>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num">1</span>
+              <div>
+                <strong>ทำความรู้จักแดชบอร์ดในโหมดจำลอง</strong>
+                <span>ดูราคา กราฟ และสัญญาณเชิงเทคนิคได้โดยไม่มีการส่งคำสั่งจริง</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="/">เปิดคอนโซล</a>
+            </div>
+            <div class="step">
+              <span class="num">2</span>
+              <div>
+                <strong>ตั้งค่าการควบคุมความเสี่ยงของคุณ</strong>
+                <span>กำหนดเพดานขาดทุนรายวัน ขนาดสัญญา และจำนวนสถานะสูงสุด ก่อนใช้งานจริงเสมอ</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="/#risk">ตั้งค่า</a>
+            </div>
+            <div class="step">
+              <span class="num">3</span>
+              <div>
+                <strong>เปิดการแจ้งเตือนผ่าน Telegram</strong>
+                <span>รับแจ้งเตือนเหตุการณ์สำคัญของระบบไปยังมือถือของคุณ</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="/#telegram">เชื่อมต่อ</a>
+            </div>
+            <div class="step">
+              <span class="num">4</span>
+              <div>
+                <strong>เชื่อมต่อ MetaTrader 5 เมื่อพร้อม</strong>
+                <span>ใช้บัญชีทดลองของโบรกเกอร์ก่อน แล้วจึงพิจารณาบัญชีจริงเมื่อคุ้นเคยกับระบบแล้ว</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="/#settings">ตั้งค่า MT5</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>สิ่งที่แพ็กเกจของคุณเปิดใช้งานได้</h3>
+            <span class="chip" id="limitChip">—</span>
+          </div>
+          <div class="feature-list" id="featureList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>ประวัติคำสั่งซื้อ</h3>
+            <a class="btn btn-quiet btn-sm" href="/pricing">สั่งซื้อเพิ่ม</a>
+          </div>
+          <div class="table-scroll">
+            <table class="orders" id="ordersTable">
+              <thead>
+                <tr><th>รหัสอ้างอิง</th><th>แพ็กเกจ</th><th>รอบ</th><th>ยอด</th><th>สถานะ</th><th>วันที่</th></tr>
+              </thead>
+              <tbody><tr><td colspan="6" class="muted">กำลังโหลด...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <h3>บัญชีของคุณ</h3>
+            <span class="chip" id="accountChip">—</span>
+          </div>
+          <div class="kv">
+            <div class="kv-row"><span>ชื่อผู้ใช้งาน</span><b id="accName">—</b></div>
+            <div class="kv-row"><span>อีเมล</span><b id="accEmail">—</b></div>
+            <div class="kv-row"><span>บริษัท / องค์กร</span><b id="accCompany">—</b></div>
+            <div class="kv-row"><span>แพ็กเกจปัจจุบัน</span><b id="accPlan">—</b></div>
+            <div class="kv-row"><span>ใช้งานได้ถึง</span><b id="accExpiry">—</b></div>
+            <div class="kv-row"><span>เปิดบัญชีเมื่อ</span><b id="accCreated">—</b></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>ความปลอดภัย</h3></div>
+          <form id="passwordForm" class="stack">
+            <div id="passwordNotice" class="notice hidden" role="status" aria-live="polite"></div>
+            <div class="field">
+              <label for="curPassword">รหัสผ่านปัจจุบัน</label>
+              <input id="curPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="newPassword">รหัสผ่านใหม่</label>
+              <input id="newPassword" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" required>
+            </div>
+            <button class="btn btn-ghost btn-block" type="submit" id="passwordSubmit">เปลี่ยนรหัสผ่าน</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>ต้องการความช่วยเหลือ</h3></div>
+          <p class="small muted">ติดต่อทีมงานพร้อมแจ้งอีเมลบัญชีหรือรหัสอ้างอิงคำสั่งซื้อ เพื่อให้ตรวจสอบได้รวดเร็วขึ้น</p>
+          <div class="kv" style="margin-top:12px">
+            <div class="kv-row"><span>อีเมล</span><b id="supportEmail">—</b></div>
+            <div class="kv-row"><span>LINE</span><b id="supportLine">—</b></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="disclosure">
+      <strong>โปรดทราบ</strong> — ซอฟต์แวร์นี้เป็นเครื่องมือช่วยวิเคราะห์ข้อมูลราคาและช่วยบริหารความเสี่ยงเท่านั้น
+      ไม่ใช่คำแนะนำการลงทุน ไม่ใช่การชักชวนให้ลงทุน และไม่มีการรับประกันผลตอบแทน
+      การตัดสินใจซื้อขายทั้งหมดเป็นความรับผิดชอบของผู้ใช้งาน โปรดใช้บัญชีทดลองจนกว่าจะเข้าใจการทำงานของระบบอย่างครบถ้วน
+    </div>
+  </main>
+
+  <footer class="portal-foot">
+    <div class="wrap">
+      <span>© <span id="year"></span> NEXORA AI TECHNOLOGY · ผู้พัฒนา: ณรงค์ ปรีดารัตน์</span>
+      <span><a href="/pricing">แพ็กเกจและราคา</a></span>
+    </div>
+  </footer>
+
+  <script src="/portal.js"></script>
+  <script>
+    (function () {
+      var P = window.NexoraPortal;
+      var catalog = null;
+      P.el("year").textContent = new Date().getFullYear();
+
+      var STATUS_TEXT = {
+        active: "ใช้งานได้ตามปกติ",
+        trial: "อยู่ระหว่างทดลองใช้",
+        expired: "หมดอายุการใช้งาน"
+      };
+
+      function renderUser(user) {
+        var ent = user.entitlement || {};
+        var chip = P.statusChip(ent);
+
+        P.el("todayLine").textContent = new Date().toLocaleDateString("th-TH", {
+          weekday: "long", year: "numeric", month: "long", day: "numeric"
+        });
+        P.el("helloName").textContent = "สวัสดี คุณ " + (user.name || "ผู้ใช้งาน");
+
+        P.el("statStatus").textContent = STATUS_TEXT[ent.status] || "—";
+        P.el("statStatusFoot").textContent = ent.headline || "";
+        P.el("statDays").textContent = (ent.days_left || 0) + " วัน";
+
+        var total = Math.max(1, ent.period_days || 15);
+        var pct = Math.max(0, Math.min(100, Math.round((ent.days_left || 0) / total * 100)));
+        var bar = P.el("statBar");
+        bar.className = "bar" + (ent.days_left <= 3 ? " danger" : ent.days_left <= 7 ? " warn" : "");
+        bar.firstElementChild.style.width = pct + "%";
+        P.el("statDaysFoot").textContent = ent.expires_at ? "ถึงวันที่ " + P.formatDate(ent.expires_at) : "ยังไม่มีสิทธิ์ใช้งาน";
+
+        P.el("accountChip").className = "chip " + chip.cls;
+        P.el("accountChip").innerHTML = '<i class="dot"></i> ' + chip.text;
+
+        P.el("accName").textContent = user.name || "—";
+        P.el("accEmail").textContent = user.email || "—";
+        P.el("accCompany").textContent = user.company || "—";
+        P.el("accPlan").textContent = ent.plan_name || "—";
+        P.el("accExpiry").textContent = P.formatDate(ent.expires_at);
+        P.el("accCreated").textContent = P.formatDate(user.created_at);
+
+        P.el("planCta").textContent = ent.status === "active" ? "จัดการแพ็กเกจ" : "เลือกแพ็กเกจ";
+
+        var limits = ent.limits || {};
+        P.el("limitChip").textContent = (limits.assets || 0) + " สินทรัพย์ · " + (limits.instances || 0) + " เครื่อง";
+        P.el("featureList").innerHTML = [
+          { on: (limits.assets || 0) > 0, text: "แดชบอร์ด กราฟ และสัญญาณเชิงเทคนิค 16 โมดูล" },
+          { on: (limits.assets || 0) > 0, text: "ติดตามสินทรัพย์ได้ " + (limits.assets || 0) + " รายการ" },
+          { on: (limits.assets || 0) > 0, text: "โหมดจำลอง (Demo) สำหรับฝึกใช้งานอย่างปลอดภัย" },
+          { on: (limits.assets || 0) > 0, text: "การแจ้งเตือนผ่าน Telegram" },
+          { on: !!limits.live_trading, text: "เชื่อมต่อ MetaTrader 5 และโมดูลควบคุมความเสี่ยงเต็มรูปแบบ" },
+          { on: (limits.instances || 0) > 1, text: "ใช้งานหลายอินสแตนซ์พร้อมกัน (" + (limits.instances || 1) + " เครื่อง)" }
+        ].map(function (item) {
+          return '<div class="feature-item ' + (item.on ? "on" : "off") + '">' +
+            '<i>' + (item.on ? "✓" : "—") + '</i><span>' + P.esc(item.text) + '</span></div>';
+        }).join("");
+
+        var notice = "";
+        if (ent.status === "trial" && ent.days_left <= 5) {
+          notice = '<div class="notice">ช่วงทดลองใช้เหลืออีก ' + ent.days_left +
+            ' วัน เลือกแพ็กเกจไว้ล่วงหน้าเพื่อให้ใช้งานต่อได้ไม่สะดุด · <a href="/pricing">ดูแพ็กเกจ</a></div>';
+        } else if (ent.status === "expired") {
+          notice = '<div class="notice error">สิทธิ์การใช้งานหมดอายุแล้ว การตั้งค่าทั้งหมดของคุณยังอยู่ครบ ' +
+            'เลือกแพ็กเกจเพื่อกลับมาใช้งานต่อ · <a href="/pricing">ดูแพ็กเกจ</a></div>';
+        }
+        P.el("topNotice").innerHTML = notice;
+      }
+
+      function renderOrders(orders) {
+        var body = P.el("ordersTable").querySelector("tbody");
+        if (!orders.length) {
+          body.innerHTML = '<tr><td colspan="6" class="muted">ยังไม่มีคำสั่งซื้อ — ขณะนี้คุณใช้งานผ่านช่วงทดลองใช้</td></tr>';
+          return;
+        }
+        var symbol = (catalog && catalog.currency_symbol) || "฿";
+        body.innerHTML = orders.slice().reverse().map(function (order) {
+          var cls = order.status === "active" ? "ok" : "warn";
+          var label = order.status === "active" ? "เปิดใช้งานแล้ว" : "รอการชำระเงิน";
+          return '<tr>' +
+            '<td><code>' + P.esc(order.reference) + '</code></td>' +
+            '<td>' + P.esc(order.plan_name) + '</td>' +
+            '<td>' + (order.billing_cycle === "yearly" ? "รายปี" : "รายเดือน") + '</td>' +
+            '<td class="nowrap">' + P.money(order.amount, symbol) + '</td>' +
+            '<td><span class="chip ' + cls + '"><i class="dot"></i> ' + label + '</span></td>' +
+            '<td class="nowrap">' + P.formatDate(order.created_at) + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      function renderHealth(health) {
+        var mode = (health.mode || "DEMO").toUpperCase();
+        P.el("statMode").textContent = mode === "LIVE" ? "เชื่อมต่อจริง" : "โหมดจำลอง";
+        P.el("statModeFoot").textContent = mode === "LIVE"
+          ? "ระบบเชื่อมกับ MetaTrader 5 บนเครื่องนี้"
+          : "โหมดจำลองจะไม่ส่งคำสั่งไปยังโบรกเกอร์";
+
+        var mt5 = health.mt5 || {};
+        P.el("statMt5").textContent = mt5.connected ? "เชื่อมต่อแล้ว" : "ยังไม่เชื่อมต่อ";
+        P.el("statMt5Foot").textContent = mt5.connected
+          ? (mt5.live_enabled ? "อนุญาตส่งคำสั่งจริง" : "อ่านข้อมูลอย่างเดียว (ล็อกคำสั่งจริงไว้)")
+          : (mt5.message || "ใช้งานโหมดจำลองอยู่");
+      }
+
+      P.el("logoutBtn").addEventListener("click", function () {
+        P.api.logout().then(function () { location.href = "/login"; })
+          .catch(function () { location.href = "/login"; });
+      });
+
+      P.el("passwordForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var notice = P.el("passwordNotice");
+        var button = P.el("passwordSubmit");
+        P.setNotice(notice, "");
+        button.disabled = true;
+        P.api.changePassword(P.el("curPassword").value, P.el("newPassword").value)
+          .then(function () {
+            P.setNotice(notice, "เปลี่ยนรหัสผ่านเรียบร้อยแล้ว", "ok");
+            P.el("passwordForm").reset();
+          })
+          .catch(function (err) { P.setNotice(notice, err.message, "error"); })
+          .then(function () { button.disabled = false; });
+      });
+
+      // ------------------------------------------------------------- boot
+      P.api.session().then(function (data) {
+        if (!data || !data.authenticated) {
+          location.href = "/login?next=" + encodeURIComponent("/dashboard");
+          return;
+        }
+        P.el("dash").hidden = false;
+        renderUser(data.user);
+
+        P.api.plans().then(function (plans) {
+          catalog = plans;
+          var vendor = plans.vendor || {};
+          P.el("supportEmail").textContent = vendor.support_email || "—";
+          P.el("supportLine").textContent = vendor.support_line || "—";
+          return P.api.orders();
+        }).then(function (result) {
+          renderOrders((result && result.orders) || []);
+        }).catch(function () {
+          renderOrders([]);
+        });
+
+        P.api.health().then(renderHealth).catch(function () {
+          P.el("statMode").textContent = "ไม่ทราบ";
+          P.el("statMt5").textContent = "ไม่ทราบ";
+          P.el("statMt5Foot").textContent = "ติดต่อเซิร์ฟเวอร์ไม่ได้";
+        });
+      }).catch(function () {
+        location.href = "/login?next=" + encodeURIComponent("/dashboard");
+      });
+    })();
+  </script>
+</body>
+</html>

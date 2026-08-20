@@ -1,0 +1,15 @@
+NEXORA AI 16 BRAINS - TEST REPORT
+Date: 2026-07-29
+
+PASS - Python source compilation
+PASS - JavaScript syntax check
+PASS - GET /api/health
+PASS - GET /api/state (16 assets)
+PASS - GET /api/chart (candles + EMA/RSI/MACD/ATR)
+PASS - POST market order in DEMO mode
+PASS - POST pending order in DEMO mode
+PASS - POST settings / priority confidence / TP target
+PASS - POST asset enable-disable
+PASS - Responsive UI render at 1672x941 with no browser console errors
+
+Live MT5 order execution is intentionally locked by default with ENABLE_LIVE_TRADING=false.

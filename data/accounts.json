@@ -1,0 +1,28 @@
+{
+  "users": {
+    "preedapreedarat@gmail.com": {
+      "email": "preedapreedarat@gmail.com",
+      "name": "Narong preedarat",
+      "company": "naronf preedarat",
+      "password_hash": "3629ab848a4d790c6f91e31fcdf52ee55c99e31d73ccd662256c166282c02c63",
+      "password_salt": "e1133a4a3ade65b61cee9759742db11f",
+      "created_at": "2026-08-20T21:38:46+00:00",
+      "trial_started_at": "2026-08-20T21:38:46+00:00",
+      "trial_ends_at": "2026-09-04T21:38:46+00:00",
+      "plan_id": null,
+      "billing_cycle": null,
+      "subscription_ends_at": null
+    }
+  },
+  "sessions": {
+    "nN-xdNFOWNODHW7NayUIWMiqTXxDIpvpwKLfidw6ths": {
+      "email": "preedapreedarat@gmail.com",
+      "created_at": "2026-08-20T21:38:46+00:00",
+      "expires_at": "2026-09-19T21:38:46+00:00"
+    }
+  },
+  "orders": [],
+  "seq": {
+    "order": 1000
+  }
+}

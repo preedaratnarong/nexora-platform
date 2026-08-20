@@ -1,0 +1,3 @@
+# Demo mode uses Python 3.11 standard library only.
+# Optional: For Stripe payment integration
+stripe>=11.0.0
